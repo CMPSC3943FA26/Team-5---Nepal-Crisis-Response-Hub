@@ -2,6 +2,39 @@ const DEMO_ADMIN_EMAIL = "test@example.com";
 const USERS_KEY = "prototypeUsers";
 const SESSION_KEY = "currentPrototypeUser";
 
+function initializeDemoAdmin() {
+    const users = JSON.parse(
+        localStorage.getItem(USERS_KEY) || "[]"
+    );
+
+    const adminExists = users.some(
+        user => user.email.toLowerCase() === DEMO_ADMIN_EMAIL
+    );
+
+    if (!adminExists) {
+        users.push({
+            id: crypto.randomUUID(),
+            name: "Administrator",
+            email: DEMO_ADMIN_EMAIL,
+            password: "DemoAdmin123",
+            phone: "9800000000",
+            district: "Kathmandu",
+            role: "admin",
+            accountType: "user",
+            accountStatus: "Active",
+            verificationStatus: "Not Required",
+            createdAt: new Date().toISOString()
+        });
+
+        localStorage.setItem(
+            USERS_KEY,
+            JSON.stringify(users)
+        );
+    }
+}
+
+initializeDemoAdmin();
+
 function readAccountRecords(key) {
     return JSON.parse(localStorage.getItem(key) || "[]");
 }
